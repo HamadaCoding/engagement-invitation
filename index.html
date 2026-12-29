@@ -5,165 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>دعوة خطوبة</title>
   <meta name="description" content="دعوة خطوبة — نادي التجاريين، قاعة سندريلا، الإسكندرية" />
-  <meta name="theme-color" content="#08060d" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0812'/%3E%3Cpath d='M16 6l2.6 6.4L25 15l-6.4 2.6L16 24l-2.6-6.4L7 15l6.4-2.6L16 6z' fill='%23e2c184'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b0a0d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a0d'/%3E%3Cpath d='M16 6l2.6 6.4L25 15l-6.4 2.6L16 24l-2.6-6.4L7 15l6.4-2.6L16 6z' fill='%23d8b878'/%3E%3C/svg%3E" />
 
-  <!-- خط Cairo من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&text=MW&display=swap" rel="stylesheet" />
 
-  <!-- Bootstrap 5.3.3 (نسخة RTL) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
-
-  <!-- تنسيقات الدعوة -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <!-- ============ الافتتاحية السينمائية ============ -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-mark">
-      <span class="intro-rule"></span>
-      <span class="intro-word">دعوة خطوبة</span>
-      <span class="intro-rule"></span>
-    </div>
-  </div>
-
-  <!-- ============ طبقات الخلفية ============ -->
-  <div class="bg-photo" aria-hidden="true"></div>
-  <div class="bg-veil" aria-hidden="true"></div>
-  <div class="glow glow-a" aria-hidden="true"></div>
-  <div class="glow glow-b" aria-hidden="true"></div>
-  <canvas id="dust" aria-hidden="true"></canvas>
-  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
   <div class="frame" aria-hidden="true"></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 
-  <main class="page">
-    <!-- ============ المشهد الأول: الأسماء ============ -->
-    <header class="hero" id="home">
-      <div class="glass hero-card" id="heroCard">
-        <p class="kicker mask"><span>دعوة خطوبة</span></p>
+  <main class="poster">
+    <section class="hero">
+      <p class="kicker">
+        <span class="hair top" aria-hidden="true"></span>
+        <span>دعوة خطوبة</span>
+        <span class="hair top" aria-hidden="true"></span>
+      </p>
 
-        <h1 class="names">
-          <span class="mask name-mask"><span class="name" id="groom"></span></span>
-          <span class="amp" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-              <path d="M12 3.5l2.4 6.1 6.1 2.4-6.1 2.4L12 20.5l-2.4-6.1L3.5 12l6.1-2.4L12 3.5z" />
-            </svg>
-          </span>
-          <span class="mask name-mask"><span class="name" id="bride"></span></span>
-        </h1>
+      <h1 class="monogram" id="monogram" aria-label="">
+        <span class="initial" id="groomInitial">M</span>
+        <span class="star" aria-hidden="true">✦</span>
+        <span class="initial" id="brideInitial">W</span>
+      </h1>
 
-        <p class="blessing mask"><span>بارك الله لهما وبارك عليهما وجمع بينهما في خير</span></p>
-        <p class="message mask"><span id="message"></span></p>
+      <p class="when">
+        <b id="dateText"></b>
+        <span class="sep" aria-hidden="true">·</span>
+        <b id="timeText"></b>
+      </p>
+      <p class="where" id="placeText"></p>
 
-        <div class="rule anim" aria-hidden="true">
-          <span></span>
-          <i>❖</i>
-          <span></span>
-        </div>
+      <div class="hair mid" aria-hidden="true"></div>
 
-        <p class="when mask">
-          <span>
-            <b id="dateText"></b>
-            <em class="sep" aria-hidden="true">•</em>
-            <b id="timeText"></b>
-          </span>
-        </p>
-        <p class="where mask"><span id="placeText"></span></p>
+      <ul class="countdown" aria-label="الوقت المتبقي على الحفل">
+        <li><b id="cdDays">٠٠</b><small>يوم</small></li>
+        <li><b id="cdHours">٠٠</b><small>ساعة</small></li>
+        <li><b id="cdMinutes">٠٠</b><small>دقيقة</small></li>
+        <li><b id="cdSeconds">٠٠</b><small>ثانية</small></li>
+      </ul>
 
-        <ul class="countdown" aria-label="الوقت المتبقي على الحفل">
-          <li class="anim"><b id="cdDays">٠٠</b><small>يوم</small></li>
-          <li class="anim"><b id="cdHours">٠٠</b><small>ساعة</small></li>
-          <li class="anim"><b id="cdMinutes">٠٠</b><small>دقيقة</small></li>
-          <li class="anim"><b id="cdSeconds">٠٠</b><small>ثانية</small></li>
-        </ul>
-
-        <div class="hero-actions">
-          <button type="button" class="btn-gold anim" id="calendarBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" />
-            </svg>
-            أضف الموعد للتقويم
-          </button>
-          <a class="btn-ghost anim" id="mapBtn" href="#" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-              <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.6" />
-            </svg>
-            الموقع على الخريطة
-          </a>
-        </div>
-
-        <a class="scroll-cue anim" href="#details">
-          <span>تفاصيل الحفل</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
+      <div class="actions">
+        <button type="button" class="btn solid" id="calendarBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" />
           </svg>
+          أضف الموعد للتقويم
+        </button>
+        <a class="btn ghost" id="mapBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.4" />
+          </svg>
+          الموقع على الخريطة
         </a>
-      </div>
-    </header>
-
-    <!-- ============ المشهد الثاني: التفاصيل ============ -->
-    <section class="details scene" id="details">
-      <div class="container">
-        <h2 class="section-title mask"><span>تفاصيل الحفل</span></h2>
-
-        <div class="row g-3 g-md-4 justify-content-center">
-          <div class="col-12 col-md-4">
-            <article class="glass detail-card anim">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                  <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" />
-                </svg>
-              </span>
-              <div class="card-text">
-                <h3>التاريخ</h3>
-                <p class="value" id="cardDate"></p>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <article class="glass detail-card anim">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" />
-                </svg>
-              </span>
-              <div class="card-text">
-                <h3>الموعد</h3>
-                <p class="value" id="cardTime"></p>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <article class="glass detail-card anim">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                  <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.6" />
-                </svg>
-              </span>
-              <div class="card-text">
-                <h3>المكان</h3>
-                <p class="value" id="cardPlace"></p>
-                <a class="card-link" id="cardMapBtn" href="#" target="_blank" rel="noopener">افتح على الخريطة</a>
-              </div>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ============ المشهد الثالث: الختام ============ -->
-    <section class="closing scene">
-      <div class="glass closing-card">
-        <span class="closing-mark anim" aria-hidden="true">❖</span>
-        <p class="closing-line mask"><span>حضوركم هو أجمل هدية، وبكم تكتمل فرحتنا</span></p>
-        <p class="closing-names" id="closingNames"></p>
-        <span class="closing-rule anim" aria-hidden="true"></span>
+    <section class="facts" data-reveal>
+      <div class="fact">
+        <span class="k">التاريخ</span>
+        <span class="v" id="cardDate"></span>
       </div>
+      <div class="fact">
+        <span class="k">الموعد</span>
+        <span class="v" id="cardTime"></span>
+      </div>
+      <div class="fact">
+        <span class="k">المكان</span>
+        <span class="v" id="cardPlace"></span>
+        <a class="link" id="cardMapBtn" href="#" target="_blank" rel="noopener">افتح على الخريطة</a>
+      </div>
+    </section>
+
+    <section class="close" data-reveal>
+      <p class="msg" id="message"></p>
+      <p class="names" id="closingNames"></p>
+      <div class="hair small" aria-hidden="true"></div>
+      <p class="mark" aria-hidden="true">❖</p>
     </section>
   </main>
 
