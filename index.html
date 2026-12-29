@@ -21,62 +21,73 @@
 </head>
 
 <body>
-  <!-- خلفية الصورة + طبقة التعتيم + النقش -->
+  <!-- ============ الافتتاحية السينمائية ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mark">
+      <span class="intro-rule"></span>
+      <span class="intro-word">دعوة خطوبة</span>
+      <span class="intro-rule"></span>
+    </div>
+  </div>
+
+  <!-- ============ طبقات الخلفية ============ -->
   <div class="bg-photo" aria-hidden="true"></div>
   <div class="bg-veil" aria-hidden="true"></div>
-
-  <!-- ذرات ذهبية عائمة -->
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
-
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
   <div class="frame" aria-hidden="true"></div>
 
   <main class="page">
-    <!-- ============ القسم الأول: الأسماء والتاريخ ============ -->
-    <header class="hero">
-      <div class="glass hero-card">
-        <p class="kicker anim d1">دعوة خطوبة</p>
+    <!-- ============ المشهد الأول: الأسماء ============ -->
+    <header class="hero" id="home">
+      <div class="glass hero-card" id="heroCard">
+        <p class="kicker mask"><span>دعوة خطوبة</span></p>
 
-        <h1 class="names anim d2">
-          <span class="name" id="groom"></span>
+        <h1 class="names">
+          <span class="mask name-mask"><span class="name" id="groom"></span></span>
           <span class="amp" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
               <path d="M12 3.5l2.4 6.1 6.1 2.4-6.1 2.4L12 20.5l-2.4-6.1L3.5 12l6.1-2.4L12 3.5z" />
             </svg>
           </span>
-          <span class="name" id="bride"></span>
+          <span class="mask name-mask"><span class="name" id="bride"></span></span>
         </h1>
 
-        <p class="blessing anim d3">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
-        <p class="message anim d3" id="message"></p>
+        <p class="blessing mask"><span>بارك الله لهما وبارك عليهما وجمع بينهما في خير</span></p>
+        <p class="message mask"><span id="message"></span></p>
 
-        <div class="rule anim d4" aria-hidden="true">
+        <div class="rule anim" aria-hidden="true">
           <span></span>
           <i>❖</i>
           <span></span>
         </div>
 
-        <p class="when anim d4">
-          <span id="dateText"></span>
-          <span class="sep" aria-hidden="true">•</span>
-          <span id="timeText"></span>
+        <p class="when mask">
+          <span>
+            <b id="dateText"></b>
+            <em class="sep" aria-hidden="true">•</em>
+            <b id="timeText"></b>
+          </span>
         </p>
-        <p class="where anim d4" id="placeText"></p>
+        <p class="where mask"><span id="placeText"></span></p>
 
-        <ul class="countdown anim d5" aria-label="الوقت المتبقي على الحفل">
-          <li><b id="cdDays">٠٠</b><small>يوم</small></li>
-          <li><b id="cdHours">٠٠</b><small>ساعة</small></li>
-          <li><b id="cdMinutes">٠٠</b><small>دقيقة</small></li>
-          <li><b id="cdSeconds">٠٠</b><small>ثانية</small></li>
+        <ul class="countdown" aria-label="الوقت المتبقي على الحفل">
+          <li class="anim"><b id="cdDays">٠٠</b><small>يوم</small></li>
+          <li class="anim"><b id="cdHours">٠٠</b><small>ساعة</small></li>
+          <li class="anim"><b id="cdMinutes">٠٠</b><small>دقيقة</small></li>
+          <li class="anim"><b id="cdSeconds">٠٠</b><small>ثانية</small></li>
         </ul>
 
-        <div class="hero-actions anim d6">
-          <button type="button" class="btn-gold" id="calendarBtn">
+        <div class="hero-actions">
+          <button type="button" class="btn-gold anim" id="calendarBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
               <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" />
             </svg>
             أضف الموعد للتقويم
           </button>
-          <a class="btn-ghost" id="mapBtn" href="#" target="_blank" rel="noopener">
+          <a class="btn-ghost anim" id="mapBtn" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
               <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.6" />
             </svg>
@@ -84,7 +95,7 @@
           </a>
         </div>
 
-        <a class="scroll-cue anim d6" href="#details">
+        <a class="scroll-cue anim" href="#details">
           <span>تفاصيل الحفل</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
             <path d="M6 9l6 6 6-6" />
@@ -93,14 +104,14 @@
       </div>
     </header>
 
-    <!-- ============ القسم الثاني: التفاصيل ============ -->
-    <section class="details" id="details">
+    <!-- ============ المشهد الثاني: التفاصيل ============ -->
+    <section class="details scene" id="details">
       <div class="container">
-        <h2 class="section-title reveal">تفاصيل الحفل</h2>
+        <h2 class="section-title mask"><span>تفاصيل الحفل</span></h2>
 
         <div class="row g-3 g-md-4 justify-content-center">
           <div class="col-12 col-md-4">
-            <article class="glass detail-card reveal">
+            <article class="glass detail-card anim">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                   <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" />
@@ -114,7 +125,7 @@
           </div>
 
           <div class="col-12 col-md-4">
-            <article class="glass detail-card reveal">
+            <article class="glass detail-card anim">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                   <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" />
@@ -128,7 +139,7 @@
           </div>
 
           <div class="col-12 col-md-4">
-            <article class="glass detail-card reveal">
+            <article class="glass detail-card anim">
               <span class="icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                   <path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z" /><circle cx="12" cy="10" r="2.6" />
@@ -145,11 +156,13 @@
       </div>
     </section>
 
-    <!-- ============ القسم الثالث: الختام ============ -->
-    <section class="closing">
-      <div class="glass closing-card reveal">
-        <p class="closing-line">حضوركم هو أجمل هدية، وبكم تكتمل فرحتنا</p>
+    <!-- ============ المشهد الثالث: الختام ============ -->
+    <section class="closing scene">
+      <div class="glass closing-card">
+        <span class="closing-mark anim" aria-hidden="true">❖</span>
+        <p class="closing-line mask"><span>حضوركم هو أجمل هدية، وبكم تكتمل فرحتنا</span></p>
         <p class="closing-names" id="closingNames"></p>
+        <span class="closing-rule anim" aria-hidden="true"></span>
       </div>
     </section>
   </main>
