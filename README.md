@@ -9,8 +9,8 @@
 
 ```js
 const INVITE = {
-  groom: "أحمد",
-  bride: "سارة",
+  groom: "يوسف",
+  bride: "سلمى",
   date: "2027-02-12",
   time: "19:00",
   hall: "قاعة سندريلا",
