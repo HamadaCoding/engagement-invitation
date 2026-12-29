@@ -10,12 +10,6 @@ const INVITE = {
   // حرف العروسة اللي بيظهر كبير فوق
   brideInitial: "W",
 
-  // الاسم الكامل للعريس (بيظهر صغير في آخر الصفحة)
-  groom: "يوسف",
-
-  // الاسم الكامل للعروسة (بيظهر صغير في آخر الصفحة)
-  bride: "سلمى",
-
   // تاريخ الحفل — سنة-شهر-يوم (مثال: 2027-01-21)
   date: "2027-01-21",
 
@@ -92,7 +86,7 @@ const INVITE = {
     const date = dateText();
     const time = timeText();
     const place = INVITE.hall + " — " + INVITE.venue + "، " + INVITE.city;
-    const names = INVITE.groom + " و" + INVITE.bride;
+    const initials = INVITE.groomInitial + " و " + INVITE.brideInitial;
 
     setText("groomInitial", INVITE.groomInitial);
     setText("brideInitial", INVITE.brideInitial);
@@ -103,11 +97,10 @@ const INVITE = {
     setText("cardTime", time);
     setText("cardPlace", place);
     setText("message", INVITE.message);
-    setText("closingNames", names);
 
     // وصف صوتي للحرفين لأجهزة القراءة
     const mono = document.getElementById("monogram");
-    if (mono) mono.setAttribute("aria-label", names);
+    if (mono) mono.setAttribute("aria-label", "دعوة خطوبة " + initials);
 
     const mapUrl =
       "https://www.google.com/maps/search/?api=1&query=" +
@@ -150,7 +143,7 @@ const INVITE = {
       "DTSTAMP:" + stamp(new Date()),
       "DTSTART:" + stamp(start),
       "DTEND:" + stamp(end),
-      "SUMMARY:" + "خطوبة " + INVITE.groom + " و" + INVITE.bride,
+      "SUMMARY:" + "خطوبة " + INVITE.groomInitial + " و " + INVITE.brideInitial,
       "LOCATION:" + INVITE.hall + " - " + INVITE.venue + ", " + INVITE.city,
       "DESCRIPTION:" + INVITE.message,
       "END:VEVENT",
