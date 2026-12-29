@@ -49,7 +49,7 @@ body {
   background:
     radial-gradient(60% 45% at 50% 50%, rgba(226, 193, 132, 0.1), transparent 70%),
     #07060b;
-  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.55s ease;
 }
 
 .intro-mark {
@@ -114,7 +114,7 @@ body {
   z-index: 0;
   background: url("bg.webp") center / cover no-repeat;
   opacity: 0.85;
-  transform: scale(1.06);
+  transform: scale(1.12);
   will-change: transform;
 }
 
@@ -145,18 +145,8 @@ body {
     linear-gradient(180deg, rgba(8, 6, 13, 0.3), rgba(8, 6, 13, 0.78));
 }
 
-/* نقش خفيف فوق الخلفية */
-.bg-veil::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .glow {
   z-index: 0;
-  will-change: transform;
 }
 
 .glow-a {
@@ -190,7 +180,10 @@ body {
 .progress i {
   display: block;
   height: 100%;
-  width: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right center;
+  will-change: transform;
   background: linear-gradient(90deg, transparent, var(--gold-light));
 }
 
@@ -214,30 +207,13 @@ body {
 .glass {
   position: relative;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015)),
-    rgba(10, 8, 16, 0.42);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
-  backdrop-filter: blur(26px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+    linear-gradient(160deg, rgba(62, 52, 76, 0.55), rgba(16, 13, 24, 0.78)),
+    rgba(10, 8, 16, 0.82);
+  border: 1px solid rgba(226, 193, 132, 0.26);
   border-radius: 28px;
   box-shadow:
-    0 34px 70px -26px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-/* حافة ذهبية رقيقة على الحدود */
-.glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(150deg, rgba(226, 193, 132, 0.6), rgba(226, 193, 132, 0) 38%, rgba(255, 255, 255, 0.05) 62%, rgba(226, 193, 132, 0.3));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
+    0 28px 56px -30px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* ================= المشهد الأول ================= */
@@ -260,36 +236,6 @@ body {
     0 40px 90px -30px rgba(0, 0, 0, 0.9),
     0 0 150px -50px rgba(226, 193, 132, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-/* لمعة تمر على البطاقة بعد الافتتاحية */
-.hero-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 34%, rgba(255, 241, 213, 0.16) 48%, transparent 62%);
-  transform: translateX(-130%);
-  opacity: 0;
-}
-
-body.is-ready .hero-card::after {
-  animation: sweep 1.7s 1.15s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-@keyframes sweep {
-  0% {
-    transform: translateX(-130%);
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(130%);
-    opacity: 0;
-  }
 }
 
 .kicker {
@@ -675,7 +621,7 @@ body.is-ready .hero-card::after {
   color: var(--text);
   opacity: 0;
   transform: scale(0.94);
-  transition: opacity 1s ease 0.5s, transform 1.5s var(--ease-out) 0.5s;
+  transition: opacity 0.5s ease 0.15s, transform 0.7s var(--ease-out) 0.15s;
 }
 
 .closing.in .closing-names {
@@ -685,15 +631,16 @@ body.is-ready .hero-card::after {
 
 .closing-rule {
   display: block;
-  width: 0;
+  width: 70%;
   height: 1px;
   margin: 1.3rem auto 0;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  transition: width 1.2s var(--ease-out) 0.9s;
+  transform: scaleX(0);
+  transition: transform 0.85s var(--ease-out) 0.2s;
 }
 
 .closing.in .closing-rule {
-  width: 70%;
+  transform: scaleX(1);
 }
 
 /* ================= حركة الظهور ================= */
@@ -704,9 +651,9 @@ body.is-ready .hero-card::after {
 
 .mask > span {
   display: block;
-  transform: translateY(118%);
+  transform: translateY(115%);
   opacity: 0.001;
-  transition: transform 1.15s var(--ease-out), opacity 0.9s ease;
+  transition: transform 0.72s var(--ease-out), opacity 0.42s ease;
   transition-delay: var(--d, 0s);
 }
 
@@ -717,8 +664,8 @@ body.is-ready .hero-card::after {
 
 .anim {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.9s ease, transform 1s var(--ease-out);
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.65s var(--ease-out);
   transition-delay: var(--d, 0s);
 }
 
@@ -763,6 +710,7 @@ body.is-ready .hero .anim,
 
   .closing-rule {
     width: 70% !important;
+    transform: none !important;
   }
 
   .hero-card::after {

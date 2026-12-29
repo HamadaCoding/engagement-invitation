@@ -11,8 +11,8 @@ const INVITE = {
   // اسم العروسة
   bride: "سلمى",
 
-  // تاريخ الحفل — بصيغة السنة-الشهر-اليوم (مثال: 2027-02-12)
-  date: "2027-02-12",
+  // تاريخ الحفل — بصيغة السنة-الشهر-اليوم (مثال: 2027-01-21)
+  date: "2027-01-21",
 
   // وقت الحفل بنظام 24 ساعة (مثال: 19:00 يعني ٧ مساءً)
   time: "19:00",
@@ -252,7 +252,7 @@ const INVITE = {
     const scenes = document.querySelectorAll(".scene");
 
     scenes.forEach(function (scene) {
-      stagger(scene, 0.09, 0.05);
+      stagger(scene, 0.06, 0.02);
     });
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -287,14 +287,14 @@ const INVITE = {
 
     function reveal() {
       body.classList.add("is-ready");
-      setTimeout(startCountdown, 520);
+      setTimeout(startCountdown, 360);
     }
 
     function close() {
       if (intro) intro.classList.add("is-done");
       setTimeout(function () {
         if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-      }, 1100);
+      }, 800);
     }
 
     if (reduceMotion || !intro || window.location.hash) {
@@ -325,7 +325,7 @@ const INVITE = {
         reveal();
         close();
       }
-    }, 900);
+    }, 700);
   }
 
   /* ---------- غبار ذهبي يتفاعل مع التمرير ---------- */
@@ -334,32 +334,77 @@ const INVITE = {
     canvas: null,
     ctx: null,
     dots: [],
+    w: 0,
+    h: 0,
+    tick: 0,
     lastY: 0,
     velocity: 0,
+    lastShift: 999,
+    lastCardY: 999,
+    lastCardP: -1,
+    lastBarP: -1,
     frame: null
   };
 
   function buildDust() {
     const canvas = dust.canvas;
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.6);
-    canvas.width = Math.floor(window.innerWidth * ratio);
-    canvas.height = Math.floor(window.innerHeight * ratio);
-    dust.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // دقة ١: الغبار خفيف ومش محتاج بكسلات إضافية، وتقليل البكسلات أرخص مكسب في الأداء
+    const w = (dust.w = window.innerWidth);
+    const h = (dust.h = window.innerHeight);
+    canvas.width = w;
+    canvas.height = h;
+    dust.ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    const count = window.innerWidth < 500 ? 24 : 44;
+    const count = w < 500 ? 14 : 26;
     dust.dots.length = 0;
     for (let i = 0; i < count; i++) {
       dust.dots.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.5 + 0.5,
-        speed: Math.random() * 0.22 + 0.06,
-        drift: (Math.random() - 0.5) * 0.16,
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.1 + 0.6,
+        speed: Math.random() * 0.16 + 0.05,
+        drift: (Math.random() - 0.5) * 0.12,
         depth: Math.random() * 0.9 + 0.3,
-        alpha: Math.random() * 0.42 + 0.12,
+        alpha: Math.random() * 0.4 + 0.14,
         phase: Math.random() * Math.PI * 2
       });
     }
+  }
+
+  function drawDust() {
+    const ctx = dust.ctx;
+    const w = dust.w;
+    const h = dust.h;
+    const push = dust.velocity;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgb(242, 214, 146)";
+
+    for (let i = 0; i < dust.dots.length; i++) {
+      const d = dust.dots[i];
+      d.y -= d.speed + push * d.depth * 0.5;
+      d.x += d.drift;
+      d.phase += 0.02;
+
+      if (d.y < -12) {
+        d.y = h + 12;
+        d.x = Math.random() * w;
+      } else if (d.y > h + 12) {
+        d.y = -12;
+      }
+      if (d.x < -12) d.x = w + 12;
+      else if (d.x > w + 12) d.x = -12;
+
+      ctx.globalAlpha = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
+      ctx.beginPath();
+      if (push > 2) {
+        ctx.ellipse(d.x, d.y, d.r, d.r + Math.min(push * 0.3, 4), 0, 0, 6.2832);
+      } else {
+        ctx.arc(d.x, d.y, d.r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
   }
 
   function startDust() {
@@ -368,89 +413,76 @@ const INVITE = {
     dust.ctx = dust.canvas.getContext("2d");
     buildDust();
 
-    window.addEventListener("resize", buildDust, { passive: true });
-
-    function draw() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const ctx = dust.ctx;
-      ctx.clearRect(0, 0, w, h);
-
-      // سرعة التمرير تتحول إلى اندفاع للغبار
-      const push = dust.velocity;
-      dust.velocity *= 0.9;
-
-      for (let i = 0; i < dust.dots.length; i++) {
-        const d = dust.dots[i];
-        d.y -= d.speed + push * d.depth * 0.55;
-        d.x += d.drift;
-        d.phase += 0.015;
-
-        if (d.y < -20) {
-          d.y = h + 20;
-          d.x = Math.random() * w;
-        }
-        if (d.y > h + 20) {
-          d.y = -20;
-        }
-        if (d.x < -20) d.x = w + 20;
-        if (d.x > w + 20) d.x = -20;
-
-        const glow = d.alpha * (0.6 + 0.4 * Math.sin(d.phase));
-        ctx.beginPath();
-        if (push > 2) {
-          ctx.ellipse(d.x, d.y, d.r, d.r + Math.min(push * 0.35, 5), 0, 0, Math.PI * 2);
-        } else {
-          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        }
-        ctx.fillStyle = "rgba(242, 214, 146, " + glow.toFixed(3) + ")";
-        ctx.fill();
-      }
-    }
-
-    // حلقة واحدة لكل الحركة: الغبار + البارالاكس + شريط التقدم
     const heroCard = document.getElementById("heroCard");
     const bar = document.getElementById("progressBar");
     const photo = document.querySelector(".bg-photo");
-    const glows = Array.prototype.slice.call(document.querySelectorAll(".glow"));
+    let maxScroll = 0;
+
+    function measure() {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+    measure();
+    setTimeout(measure, 2200);
+
+    let resizeTimer = null;
+    window.addEventListener(
+      "resize",
+      function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          buildDust();
+          measure();
+          dust.lastShift = 999;
+          dust.lastBarP = -1;
+        }, 200);
+      },
+      { passive: true }
+    );
 
     function frame() {
       const y = window.scrollY;
       const vh = window.innerHeight;
+      const delta = y - dust.lastY;
+      const moved = Math.abs(delta) > 0.5;
+      dust.tick++;
 
-      // الغبار
-      if (!document.hidden) {
-        dust.velocity += (y - dust.lastY) * 0.12;
-        if (dust.velocity > 26) dust.velocity = 26;
-        if (dust.velocity < -26) dust.velocity = -26;
-        draw();
-      }
+      // الغبار بيتحرك مع سرعة التمرير، وبيترسم ٣٠ مرة/ثانية وقت التمرير وأقل وقت السكون
+      dust.velocity = dust.velocity * 0.88 + delta * 0.12;
+      if (dust.velocity > 24) dust.velocity = 24;
+      else if (dust.velocity < -24) dust.velocity = -24;
+
+      if (!document.hidden && dust.tick % (moved ? 2 : 6) === 0) drawDust();
       dust.lastY = y;
 
-      // بارالاكس الخلفية: الصورة تتحرك داخل هامشها فقط، والتوهجات تنزلق
+      // بارالاكس واحد بس: صورة الخلفية
       if (photo) {
-        const limit = vh * 0.045;
-        const shift = Math.max(-limit, Math.min(limit, y * 0.05));
-        photo.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.18)";
-      }
-      for (let i = 0; i < glows.length; i++) {
-        const depth = i === 0 ? 0.05 : 0.1;
-        glows[i].style.transform = "translate3d(0," + (y * depth).toFixed(1) + "px,0)";
+        const limit = vh * 0.05;
+        const shift = Math.max(-limit, Math.min(limit, y * 0.06));
+        if (Math.abs(shift - dust.lastShift) > 0.3) {
+          photo.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(1.12)";
+          dust.lastShift = shift;
+        }
       }
 
-      // خروج بطاقة الأسماء
+      // خروج بطاقة الأسماء: تحريك وشفافية بس، من غير تصغير عشان الخط يفضل حاد
       if (heroCard) {
         const p = Math.min(y / (vh * 0.95), 1);
-        heroCard.style.transform =
-          "translate3d(0," + (y * 0.18).toFixed(2) + "px,0) scale(" + (1 - p * 0.12).toFixed(3) + ")";
-        heroCard.style.opacity = String(Math.max(0, 1 - p * 1.25));
+        const ty = y * 0.16;
+        if (Math.abs(ty - dust.lastCardY) > 0.3 || Math.abs(p - dust.lastCardP) > 0.004) {
+          heroCard.style.transform = "translate3d(0," + ty.toFixed(1) + "px,0)";
+          heroCard.style.opacity = String(Math.max(0, 1 - p * 1.15));
+          dust.lastCardY = ty;
+          dust.lastCardP = p;
+        }
       }
 
-      // شريط التقدم
+      // شريط التقدم: scaleX بدل تغيير العرض، فمفيش إعادة تخطيط
       if (bar) {
-        const max = document.documentElement.scrollHeight - vh;
-        const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-        bar.style.width = (p * 100).toFixed(2) + "%";
+        const p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+        if (Math.abs(p - dust.lastBarP) > 0.002) {
+          bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+          dust.lastBarP = p;
+        }
       }
 
       dust.frame = requestAnimationFrame(frame);
@@ -462,6 +494,7 @@ const INVITE = {
       if (document.hidden) {
         cancelAnimationFrame(dust.frame);
       } else {
+        dust.lastY = window.scrollY;
         dust.frame = requestAnimationFrame(frame);
       }
     });
@@ -471,7 +504,7 @@ const INVITE = {
 
   fillInvitation();
   setupScenes();
-  stagger(document.querySelector(".hero"), 0.055, 0.12);
+  stagger(document.querySelector(".hero"), 0.045, 0.05);
   playIntro();
 
   if (!reduceMotion) {
